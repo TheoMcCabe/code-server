@@ -2,7 +2,7 @@ Index: code-server/lib/vscode/build/gulpfile.extensions.ts
 ===================================================================
 --- code-server.orig/lib/vscode/build/gulpfile.extensions.ts
 +++ code-server/lib/vscode/build/gulpfile.extensions.ts
-@@ -282,6 +282,29 @@ export const compileCopilotExtensionBuil
+@@ -289,6 +289,29 @@ export const compileCopilotExtensionBuil
  task.task(compileCopilotExtensionBuildTask);
  
  /**
@@ -36,15 +36,15 @@ Index: code-server/lib/vscode/build/lib/extensions.ts
 ===================================================================
 --- code-server.orig/lib/vscode/build/lib/extensions.ts
 +++ code-server/lib/vscode/build/lib/extensions.ts
-@@ -21,6 +21,7 @@ import { getProductionDependencies } fro
- import { type IExtensionDefinition, getExtensionStream } from './builtInExtensions.ts';
+@@ -22,6 +22,7 @@ import { type IExtensionDefinition, getE
  import { fetchUrls, fetchGithub } from './fetch.ts';
+ import minimatch from 'minimatch';
  import { createTsgoStream, spawnTsgo } from './tsgo.ts';
 +import { prepareBuiltInCopilotRipgrepShim } from './copilot.ts';
  import watcher from './watch/index.ts';
  
  import { createRequire } from 'module';
-@@ -570,6 +571,116 @@ export function packageCopilotExtensionS
+@@ -604,6 +605,116 @@ export function packageCopilotExtensionS
  	).pipe(util2.setExecutableBit(['**/*.sh']));
  }
  
